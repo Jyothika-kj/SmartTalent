@@ -27,7 +27,9 @@ export const Login = () => {
         role,
       })
 
-      const { access_token, user } = response.data
+      const { access_token, role: responseRole, name, email: userEmail } = response.data
+      const userRole = responseRole?.toLowerCase()
+      const user = { role: userRole, name, email: userEmail }
       login(user, access_token)
 
       if (user.role === 'recruiter') {

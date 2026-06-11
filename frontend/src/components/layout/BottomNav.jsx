@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
 export const BottomNav = () => {
@@ -29,18 +29,18 @@ export const BottomNav = () => {
     <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-border z-40">
       <div className="flex justify-around">
         {links.map((link) => (
-          <Link
+          <NavLink
             key={link.path}
             to={link.path}
-            className={`flex-1 flex flex-col items-center justify-center py-3 transition-colors ${
-              location.pathname === link.path
-                ? 'text-secondary-teal bg-secondary-light bg-opacity-10'
-                : 'text-gray-600'
-            }`}
+            className={({ isActive }) =>
+              `flex-1 flex flex-col items-center justify-center py-3 transition-colors ${
+                isActive ? 'text-secondary-teal bg-secondary-light bg-opacity-10' : 'text-gray-600'
+              }`
+            }
           >
             <span className="material-symbols-outlined text-xl">{link.icon}</span>
             <span className="text-xs mt-1 font-body">{link.label}</span>
-          </Link>
+          </NavLink>
         ))}
       </div>
     </nav>

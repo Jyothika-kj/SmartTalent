@@ -1,9 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
 export const Sidebar = () => {
   const { user } = useAuth()
-  const location = useLocation()
 
   const isRecruiter = user?.role === 'recruiter'
 
@@ -36,18 +35,18 @@ export const Sidebar = () => {
 
       <nav className="space-y-2">
         {links.map((link) => (
-          <Link
+          <NavLink
             key={link.path}
             to={link.path}
-            className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
-              location.pathname === link.path
-                ? 'bg-secondary-teal text-white'
-                : 'text-gray-300 hover:bg-primary-dark'
-            }`}
+            className={({ isActive }) =>
+              `flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                isActive ? 'bg-secondary-teal text-white' : 'text-gray-300 hover:bg-primary-dark'
+              }`
+            }
           >
             <span className="material-symbols-outlined text-xl">{link.icon}</span>
             <span className="font-body">{link.label}</span>
-          </Link>
+          </NavLink>
         ))}
       </nav>
     </aside>
