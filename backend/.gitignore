@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.env
+smart_talent.db
+app/uploads/resumes/*
+app/uploads/job_descriptions/*
